@@ -1,0 +1,16 @@
+<h1>Danh sách người dùng</h1>
+<form method="post" action="/users/create">
+  <input type="text" name="name" placeholder="Tên" required />
+  <input type="email" name="email" placeholder="Email" required />
+  <input type="text" name="address" placeholder="Địa chỉ" required />
+  <button type="submit">Thêm người dùng</button>
+</form>
+<hr />
+<ul>
+  <% users.forEach(u => { %>
+    <li>
+      <%= u.name %> - <%= u.email %> - <%= u.address %>
+      <a href="/users/delete/<%= u._id %>">🗑️ Xóa</a>
+    </li>
+  <% }) %>
+</ul>
